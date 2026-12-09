@@ -185,11 +185,11 @@ function PanelCustomize({ newsletter, postalAddress, draft, onChange, onBack }) 
 				renderEmail({
 					markdown: SAMPLE_EMAIL,
 					subject: "This week",
-					newsletter: { name: newsletter.name, postalAddress, theme: deferredDraft },
+					newsletter: { name: newsletter.name, language: newsletter.language, postalAddress, theme: deferredDraft },
 				}).html.replaceAll(UNSUBSCRIBE_PLACEHOLDER, "#"),
 				mode
 			),
-		[deferredDraft, newsletter.name, postalAddress, mode]
+		[deferredDraft, newsletter.name, newsletter.language, postalAddress, mode]
 	);
 
 	function showEmail() {
