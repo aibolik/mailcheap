@@ -132,6 +132,7 @@ export default function CampaignReport({
 		subject: campaign.subject,
 		previewText: campaign.previewText,
 		newsletterId: String(newsletter._id),
+		language: newsletter.language,
 		contactFields,
 	};
 	const clickMap = !readOnly && !isWebOnly && (

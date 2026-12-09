@@ -254,7 +254,7 @@ export default function WritingPage() {
 				fields: name a new one and press <kbd>Enter</kbd>, and it goes where you typed the slash. The person icon in the subject
 				lists them too, once you have some, and ends on How to add names and fields to contacts, which opens{" "}
 				<Link href={getHelpHref("contacts", "fields")}>Adding fields, step by step</Link>. Text shows as it is, a number with its
-				thousands separated (1,250), and a date written out (April 12, 1991). A reader without a value sees the fallback, or
+				thousands separated (1,250), and a date written out (April 12, 1991). A Russian newsletter prints them the Russian way: 1 250 and 12 апреля 1991 г. A reader without a value sees the fallback, or
 				nothing. Tags never show in emails: they&apos;re for picking who gets an issue, with{" "}
 				<Link href={getHelpHref("contacts", "segments")}>segments</Link>, and who sees a{" "}
 				<Link href={getHelpHref("writing", "sections")}>section</Link> of it.
@@ -322,7 +322,8 @@ export default function WritingPage() {
 			<p>
 				Every email ends with its footer, which the editor shows under your issue: why readers get it, with your newsletter&apos;s
 				name, the link to unsubscribe and your postal address, which anti-spam laws ask for. It goes in every email and can&apos;t be
-				removed.
+				removed. Its words are in your newsletter&apos;s{" "}
+				<Link href={getHelpHref("newsletters", "general")}>language</Link>.
 				{isCloud() && " Until you set your own address, it's MailCheap's business address."}
 			</p>
 			<p>

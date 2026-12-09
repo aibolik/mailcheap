@@ -16,13 +16,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { firstNameTag } from "@/lib/merge-tags";
 import { getSectionPath } from "@/lib/newsletter-sections";
 import {
-	SIGNUP_FORM_DEFAULTS,
 	SIGNUP_FORM_LIMITS,
 	getAgentPrompt,
 	getEmbedCode,
 	getSignupFormHeading,
 	toSignupFormSettings,
 } from "@/lib/signup-form";
+import { readerCopy } from "@/lib/reader-copy";
 import { renderFormPage } from "@/lib/signup-form-page";
 import { toast } from "@/lib/toast";
 import { useIsClient } from "@/lib/use-is-client";
@@ -39,7 +39,7 @@ export default function FormEmbed({ newsletter, appUrl, hasBotCheck = true }) {
 	const [draft, setDraft] = useState(saved);
 	const [savedAt, setSavedAt] = useState(null);
 	const [isSaving, startSaving] = useTransition();
-	const settings = toSignupFormSettings(toInput(draft, newsletter));
+	const settings = toSignupFormSettings(toInput(draft, newsletter), { language: newsletter.language });
 	const code = getEmbedCode({ appUrl, newsletterId: newsletter._id, settings, theme: newsletter.theme, newsletter });
 	const prompt = getAgentPrompt({ appUrl, newsletterId: newsletter._id, newsletter, settings, code, isOn: saved.enabled, hasPlan });
 
@@ -141,7 +141,7 @@ export default function FormEmbed({ newsletter, appUrl, hasBotCheck = true }) {
 					<Input
 						value={draft.buttonText}
 						maxLength={SIGNUP_FORM_LIMITS.buttonText}
-						placeholder={SIGNUP_FORM_DEFAULTS.buttonText}
+						placeholder={readerCopy(newsletter.language).signup.button}
 						onChange={(event) => set("buttonText", event.target.value)}
 					/>
 				</Field>
@@ -149,7 +149,7 @@ export default function FormEmbed({ newsletter, appUrl, hasBotCheck = true }) {
 					<Input
 						value={draft.placeholder}
 						maxLength={SIGNUP_FORM_LIMITS.placeholder}
-						placeholder={SIGNUP_FORM_DEFAULTS.placeholder}
+						placeholder={readerCopy(newsletter.language).signup.placeholder}
 						onChange={(event) => set("placeholder", event.target.value)}
 					/>
 				</Field>
@@ -296,7 +296,7 @@ function CodeSignupForm({ code, prompt }) {
 
 // The headline's fields start from what the card shows, so the newsletter's name and description are there to edit.
 function toDraft(signupForm, newsletter) {
-	const { allowedDomains, ...settings } = toSignupFormSettings(signupForm);
+	const { allowedDomains, ...settings } = toSignupFormSettings(signupForm, { language: newsletter.language });
 	return { ...settings, ...getSignupFormHeading(settings, newsletter), domains: allowedDomains.join("\n") };
 }
 

@@ -12,6 +12,7 @@ import {
 } from "@/lib/signup-form";
 import { renderFormPage, renderNoticePage } from "@/lib/signup-form-page";
 import { createFormToken } from "@/lib/signup-form-token";
+import { readerCopy } from "@/lib/reader-copy";
 import { isObjectIdString } from "@/lib/validation";
 
 const HEADERS = { "content-type": "text/html; charset=utf-8", "cache-control": "private, no-store" };
@@ -30,12 +31,13 @@ export async function GET(request, { params }) {
 
 	await connectDb();
 	const newsletter = await findSignupNewsletter({ _id: id });
-	const settings = toSignupFormSettings(newsletter?.signupForm);
-	if (!newsletter || !settings.enabled) return respond(renderNoticePage("Signups are closed for now."), 404);
+	const settings = toSignupFormSettings(newsletter?.signupForm, { language: newsletter?.language });
+	const notice = (key, status) => respond(renderNoticePage(readerCopy(newsletter?.language).signup[key], newsletter?.language), status);
+	if (!newsletter || !settings.enabled) return notice("closedForNow", 404);
 
 	const referer = request.headers.get("referer");
 	const host = getHost(referer);
-	if (!isAllowedHost(host, settings.allowedDomains)) return respond(renderNoticePage("This form doesn't work on this site."), 403);
+	if (!isAllowedHost(host, settings.allowedDomains)) return notice("wrongSite", 403);
 
 	const token = createFormToken({ newsletterId: id, origin: host ? new URL(referer).origin : "" });
 	const html = renderFormPage({ newsletter, settings, endpoint: getSignupFormPaths(id).endpoint, token, botId: isBotIdEnabled() });
