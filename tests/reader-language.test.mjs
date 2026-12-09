@@ -3,6 +3,8 @@ import { test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import FormConfirm from "../components/FormConfirm.jsx";
+import FormEmbed from "../components/FormEmbed.jsx";
+import { getConfirmAction, getKeepAction } from "../lib/action-links.js";
 import { getConfirmationContent } from "../lib/confirmation-content.js";
 import { getLastChanceContent } from "../lib/last-chance-content.js";
 import { fillForReader, formatMergeValue } from "../lib/merge-tags.js";
@@ -130,4 +132,20 @@ test("a Russian newsletter's merge fields print dates and numbers the Russian wa
 test("the confirm page's button reads in Russian for a Russian newsletter", () => {
 	const html = renderToStaticMarkup(createElement(FormConfirm, { token: "abc", newsletterName: "Field notes", fromEmail: "hi@example.com", language: "ru" }));
 	assert.match(html, /<button[^>]*>Подтвердить подписку<\/button>/);
+});
+
+test("the embed form's field hints are in the newsletter's language", () => {
+	const hints = (language) =>
+		renderToStaticMarkup(createElement(FormEmbed, { newsletter: { _id: "64f1a2b3c4d5e6f7a8b9c0b1", name: "Field notes", language, signupForm: {} }, appUrl: "https://mailcheap.test" }));
+	assert.match(hints("ru"), /placeholder="Подписаться"[^>]*>/);
+	assert.match(hints("ru"), /placeholder="name@example.com"/);
+	assert.match(hints("en"), /placeholder="Subscribe"/);
+	assert.match(hints("en"), /placeholder="you@example.com"/);
+});
+
+test("the editors' Add button inserts the confirmation and keep buttons in the newsletter's language", () => {
+	assert.equal(getConfirmAction("ru").buttonText, "Подтвердить подписку");
+	assert.equal(getKeepAction("ru").buttonText, "Да, присылайте дальше");
+	assert.equal(getConfirmAction().buttonText, "Confirm my subscription");
+	assert.equal(getKeepAction("en").href, "{{keep_url}}");
 });

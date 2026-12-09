@@ -20,11 +20,10 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
-import { CONFIRM_URL_PLACEHOLDER, KEEP_URL_PLACEHOLDER } from "@/lib/action-links";
+import { getConfirmAction, getKeepAction } from "@/lib/action-links";
 import { getNewsletterHost } from "@/lib/archive-hosts";
 import { CLEANUP_LIMITS, LAST_CHANCE_DAYS, getCleanupSettings } from "@/lib/cleanup";
 import { formatNumber } from "@/lib/format";
-import { readerCopy } from "@/lib/reader-copy";
 import { isSameEmail } from "@/lib/newsletter-emails";
 import {
 	getBuiltInConfirmation,
@@ -946,21 +945,6 @@ function ButtonBuiltIn({ onClick }) {
 		</Button>
 	);
 }
-
-// The links each reader of these emails gets their own of (lib/action-links.js), which their buttons keep.
-// The button's text is in the newsletter's language, like the built-in email it starts from.
-const getConfirmAction = (language) => ({
-	href: CONFIRM_URL_PLACEHOLDER,
-	label: "Confirms their subscription",
-	buttonText: readerCopy(language).confirmation.button,
-	missing: "This email needs its button: new subscribers click it to confirm.",
-});
-const getKeepAction = (language) => ({
-	href: KEEP_URL_PLACEHOLDER,
-	label: "Keeps them on your list",
-	buttonText: readerCopy(language).lastChance.button,
-	missing: "This email needs its button: a click on it keeps them on your list.",
-});
 
 // The content check holds the saved email (lib/signup-email-review.js): what new subscribers get meanwhile, never why.
 function NoticeReview({ review, instead }) {
